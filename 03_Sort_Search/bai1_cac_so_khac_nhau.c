@@ -1,3 +1,8 @@
+/*
+ Bai 1: Dem cac so khac nhau trong mang
+- Input: N (1 <= N <= 2*10^5) va mang N so nguyen (1 <= ai <= 10^9)
+- Output: So luong phan tu rieng biet trong mang
+*/
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -23,6 +28,7 @@ int main() {
     for (int i = 0; i < n; i++) {
         scanf("%d", &a[i]);
     }
+
     qsort(a, n, sizeof(int), cmp);
     int count = 1;
     for (int i = 1; i < n; i++) {
@@ -30,9 +36,8 @@ int main() {
             count++;
         }
     }
-
     printf("%d\n", count);
-
     free(a);
+    a = NULL;
     return 0;
 }
